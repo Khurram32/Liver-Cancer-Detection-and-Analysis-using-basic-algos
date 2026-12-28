@@ -1,99 +1,46 @@
-# Liver-Cancer-Detection-and-Analysis-using-Unet-2D-and-XGboost
-Python pipeline for liver cancer detection from CT scans using 2D segmentation and XGBoost. Includes preprocessing, tumor segmentation, feature extraction, classification into benign/malignant, and visualization of results with feature importance and prediction confidence.
-This repository presents a Python-based pipeline for liver tumor detection and classification from CT scans. It combines segmentation techniques with machine learning (XGBoost) to help analyze tumor regions, extract features, and classify them as benign or malignant.
+# Liver CT Analysis with Classical Image Processing
 
-📌 Features
+An early learning project: it segments bright regions in liver CT slices with
+classical image processing, measures them, and passes the measurements to XGBoost.
 
-Preprocessing: Convert and normalize 3D NIfTI scans into 2D slices.
+> **This does not detect cancer.** The benign and malignant labels are randomly
+> generated to demonstrate the code, so the predictions and confidence scores
+> have no medical meaning. For the research version, see
+> [the U-Net and XGBoost pipeline](https://github.com/Khurram32/Liver-Cancer-Detection-and-Analysis-using-Unet-2D-and-XGboost).
 
-Segmentation: Traditional image processing simulates UNet-like segmentation to isolate liver tumors.
+## How it works
 
-Feature Extraction: Shape, intensity, and texture features (GLCM, region properties).
+1. **Load:** read CT volumes (NIfTI) and keep the slices whose mask is not empty.
+2. **Segment:** Gaussian blur, Otsu threshold and morphology, then keep the largest region. No neural network is used.
+3. **Measure:** 10 shape, intensity and texture features per region.
+4. **Classify:** train XGBoost on random placeholder labels.
+5. **Show:** plot feature importance and one sample prediction.
 
-Classification: XGBoost model for binary classification (benign vs malignant).
+The accuracy it prints is measured on its own training data and random labels.
 
-Visualization:
+## Run it
 
-Tumor masks overlaid on CT slices
-
-Feature importance plots
-
-Prediction confidence display
-
-🧩 Tech Stack
-
-Python 3.x
-
-OpenCV – preprocessing & segmentation
-
-scikit-image – region & texture analysis
-
-XGBoost – classification
-
-Matplotlib – visualization
-
-Nibabel – medical imaging (NIfTI format)
-
-🚀 Workflow
-
-Load CT scan volumes and segmentation masks.
-
-Extract and preprocess 2D slices.
-
-Perform tumor segmentation.
-
-Extract shape, intensity, and texture features.
-
-Train and evaluate the XGBoost model.
-
-Visualize predictions and model insights.
-
-📂 Project Structure
-├── liver_cancer_detection.py   # Main script
-├── Dataset/                    # Place CT scan volumes and segmentation masks here
-│   ├── volumes/
-│   └── segmentations/
-├── README.md                   # Documentation
-└── LICENSE                     # License file
-
-⚙️ Installation
-
-Clone this repository and install dependencies:
-
-git clone https://github.com/your-username/liver-cancer-detection.git
-cd liver-cancer-detection
+```bash
+git clone https://github.com/Khurram32/Liver-Cancer-Detection-and-Analysis-using-basic-algos.git
+cd Liver-Cancer-Detection-and-Analysis-using-basic-algos
 pip install -r requirements.txt
+```
 
-▶️ Usage
+Download the [liver tumor segmentation dataset](https://www.kaggle.com/datasets/andrewmvd/liver-tumor-segmentation) and arrange it like this:
 
-Place your dataset inside the Dataset/ folder.
+```text
+Dataset/
+├── volumes/         volume-0.nii, volume-1.nii, ...
+└── segmentations/   segmentation-0.nii, segmentation-1.nii, ...
+```
 
-Update the dataset path in the script if needed.
+Then run:
 
-Run the pipeline:
+```bash
+python livercancer.py
+```
 
-python liver_cancer_detection.py
-
-📊 Example Output
-
-Tumor segmentation overlay on CT slice
-
-Feature importance chart (XGBoost)
-
-Prediction result: Benign / Malignant with confidence score
-
-⚖️ License
+## License
 
 © Khurram Izhar 2025. All Rights Reserved.
 This code is available for viewing and educational purposes only. Redistribution, modification, or commercial use is prohibited without explicit permission.
-
-🙌 Acknowledgements
-
-Medical imaging handled using Nibabel
-.
-
-Machine learning powered by XGBoost
-.
-
-Image analysis with scikit-image
-.

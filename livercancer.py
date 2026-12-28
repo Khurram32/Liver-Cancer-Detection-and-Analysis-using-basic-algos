@@ -164,7 +164,7 @@ def visualize_prediction(image, mask, class_label, probability):
 
 # --- 7. Main Execution Workflow ---
 if __name__ == "__main__":
-    BASE_DATASET_PATH = r'C:\Users\Cyphe\Downloads\Dataset'
+    BASE_DATASET_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'Dataset')
     IMAGE_DIR = os.path.join(BASE_DATASET_PATH, 'volumes')
     MASK_DIR = os.path.join(BASE_DATASET_PATH, 'segmentations')
 
@@ -211,7 +211,7 @@ if __name__ == "__main__":
             print("\n--- Part 3: Running Full Prediction Pipeline on a Sample ---")
             if len(images) > 10:
                 _, X_val_imgs = train_test_split(images, test_size=0.2, random_state=42)
-                sample_image = X_val_imgs[10]
+                sample_image = X_val_imgs[min(10, len(X_val_imgs) - 1)]
 
                 predicted_mask = segment_tumor_traditional(sample_image)
                 sample_features_dict = extract_features(sample_image, predicted_mask)
@@ -232,4 +232,4 @@ if __name__ == "__main__":
                 else:
                     print("\nNo tumor was detected in the sample image.")
             else:
-                print("\nNot enough images to create a validation sample for visualization.")
+                print("\nNot enough images to create a validation sample for visualization.")
