@@ -42,5 +42,4 @@ python livercancer.py
 
 ## License
 
-© Khurram Izhar 2025. All Rights Reserved.
-This code is available for viewing and educational purposes only. Redistribution, modification, or commercial use is prohibited without explicit permission.
+Released under the [MIT License](LICENSE).
